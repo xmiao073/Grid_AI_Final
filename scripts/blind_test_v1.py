@@ -160,7 +160,7 @@ def apply_operation(plan: list[str], op: dict[str, Any]) -> list[str]:
     return out
 
 
-def operation_candidates(grid: dict[str, Any], plan: list[str]) -> list[dict[str, Any]]:
+def operation_candidates(grid: dict[str, Any], plan: list[str], valid_only: bool = False) -> list[dict[str, Any]]:
     candidates = []
     for pos in range(len(plan) + 1):
         for kind in ERROR_KINDS:
@@ -177,7 +177,7 @@ def operation_candidates(grid: dict[str, Any], plan: list[str]) -> list[dict[str
                     op["inserted_action"] = action
                 candidate = apply_operation(plan, op)
                 label = execute(grid, candidate)
-                if label["valid"] and not label["success"]:
+                if not label["success"] and (label["valid"] or not valid_only):
                     op["independent_plan"] = candidate
                     op["independent_executor_label"] = label
                     candidates.append(op)
@@ -185,7 +185,7 @@ def operation_candidates(grid: dict[str, Any], plan: list[str]) -> list[dict[str
 
 
 def make_double_error(grid: dict[str, Any], plan: list[str], rng: random.Random):
-    candidates = operation_candidates(grid, plan)
+    candidates = operation_candidates(grid, plan, valid_only=True)
     rng.shuffle(candidates)
     pairs = [(a, b) for i, a in enumerate(candidates) for b in candidates[i + 1:]
              if a["position"] != b["position"]]
@@ -222,7 +222,7 @@ def make_double_error(grid: dict[str, Any], plan: list[str], rng: random.Random)
 
 
 def make_single_error(grid: dict[str, Any], plan: list[str], rng: random.Random, kind: str):
-    candidates = [op for op in operation_candidates(grid, plan)
+    candidates = [op for op in operation_candidates(grid, plan, valid_only=False)
                   if op["corruption_type"] == kind]
     if not candidates:
         return None
@@ -347,8 +347,11 @@ def main():
     args = p.parse_args()
     if not args.legacy_repo.is_dir():
         raise SystemExit("legacy repository path does not exist")
+    project_root = Path(__file__).resolve().parents[1]
     if args.output.resolve().is_relative_to(args.legacy_repo.resolve()):
         raise SystemExit("output must be outside the legacy repository")
+    if args.output.resolve().is_relative_to(project_root):
+        raise SystemExit("output must be outside this public repository")
     env_ids, hashes, scan = scan_legacy_repository(args.legacy_repo)
     if scan["files_unreadable"]:
         raise SystemExit(f"legacy scan incomplete: {scan['files_unreadable']} JSON/JSONL files unreadable; refusing to generate")
