@@ -245,6 +245,8 @@ def make_nonoptimal(grid: dict[str, Any], shortest: list[str], rng: random.Rando
 
 def generate(seed: int, count: int, forbidden_ids: set[str], forbidden_hashes: set[str]):
     rng = random.Random(seed)
+    used_ids = set(forbidden_ids)
+    used_hashes = set(forbidden_hashes)
     rows = []
     attempts = 0
     kind_counts: Counter = Counter()
@@ -257,7 +259,7 @@ def generate(seed: int, count: int, forbidden_ids: set[str], forbidden_hashes: s
         obstacles = [list(p) for p in rng.sample(cells, n_obs)]
         digest = layout_hash(6, 6, obstacles)
         eid = environment_id(6, 6, obstacles)
-        if digest in forbidden_hashes or eid in forbidden_ids:
+        if digest in used_hashes or eid in used_ids:
             continue
         free = [p for p in cells if list(p) not in obstacles]
         start, goal = rng.sample(free, 2)
@@ -287,8 +289,8 @@ def generate(seed: int, count: int, forbidden_ids: set[str], forbidden_hashes: s
         })
         kind_counts[kind] += 1
         # Reserve this identity immediately to avoid duplicates in this run.
-        forbidden_hashes.add(digest)
-        forbidden_ids.add(eid)
+        used_hashes.add(digest)
+        used_ids.add(eid)
     if len(rows) != count:
         raise RuntimeError(f"only generated {len(rows)}/{count} eligible pairs after {attempts} attempts")
     return rows, attempts, dict(kind_counts)
@@ -308,9 +310,24 @@ def audit(rows: list[dict[str, Any]], forbidden_ids: set[str], forbidden_hashes:
         assert execute(g, row["nonoptimal_plan"])["success"]
         assert not execute(g, row["id"]["corrupted_plan"])["success"]
         assert not execute(g, row["ood"]["corrupted_plan"])["success"]
-        assert len(row["ood"]["corruption_provenance"]) == 2
+        provenance = row["ood"]["corruption_provenance"]
+        assert len(provenance) == 2
+        assert provenance[0]["position"] != provenance[1]["position"]
         assert row["ood"]["executor_label"]["valid"]
         assert row["ood"]["executor_label"]["executed_steps"] == len(row["ood"]["corrupted_plan"])
+        for op in provenance:
+            assert not execute(g, op["independent_plan"])["success"]
+            assert op["independent_executor_label"]["valid"]
+        replay = list(row["shortest_plan"])
+        for op in sorted(provenance, key=lambda x: x["position"], reverse=True):
+            replay = apply_operation(replay, op)
+        assert replay == row["ood"]["corrupted_plan"]
+        combined_label = row["ood"]["executor_label"]
+        for op in provenance:
+            other = provenance[1] if op is provenance[0] else provenance[0]
+            without = execute(g, apply_operation(row["shortest_plan"], other))
+            assert (combined_label["trace"], combined_label["final_position"]) != (
+                without["trace"], without["final_position"])
     assert len(ids) == len(set(ids)) == len(hashes) == len(set(hashes))
     return {"unique_environments": len(ids), "unique_layout_hashes": len(hashes),
             "id_rows": len(rows), "ood_rows": len(rows), "paired_rows": len(rows),
@@ -333,6 +350,8 @@ def main():
     if args.output.resolve().is_relative_to(args.legacy_repo.resolve()):
         raise SystemExit("output must be outside the legacy repository")
     env_ids, hashes, scan = scan_legacy_repository(args.legacy_repo)
+    if scan["files_unreadable"]:
+        raise SystemExit(f"legacy scan incomplete: {scan['files_unreadable']} JSON/JSONL files unreadable; refusing to generate")
     rows, attempts, id_counts = generate(args.seed, args.pairs, env_ids, hashes)
     summary = audit(rows, env_ids, hashes)
     args.output.mkdir(parents=True, exist_ok=False)
@@ -354,11 +373,14 @@ def main():
     write_jsonl(args.output / "id_single_error.jsonl", id_rows)
     write_jsonl(args.output / "ood_double_error.jsonl", ood_rows)
     write_jsonl(args.output / "pair_manifest.jsonl", pairs)
+    file_hashes = {}
+    for name in ("id_single_error.jsonl", "ood_double_error.jsonl", "pair_manifest.jsonl"):
+        file_hashes[name] = hashlib.sha256((args.output / name).read_bytes()).hexdigest()
     manifest = {"dataset": "blind_test_v1", "seed": args.seed, "grid": "6x6",
                 "generation_attempts": attempts, "legacy_scan": scan,
                 "legacy_environment_ids_scanned": len(env_ids),
                 "legacy_layout_hashes_scanned": len(hashes),
-                "leakage_audit": summary, "id_generation_error_counts": id_counts,
+                "leakage_audit": summary, "id_generation_error_counts": id_counts, "output_sha256": file_hashes,
                 "note": "CONFIDENTIAL: do not publish this manifest or seed before evaluation."}
     (args.output / "manifest.private.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print(json.dumps({k: v for k, v in manifest.items() if k != "seed"}, indent=2))
