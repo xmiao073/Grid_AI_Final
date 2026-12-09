@@ -1,0 +1,4 @@
+# Preserve recovered data bytes and their archived SHA-256 on all platforms.
+/data/obstacle_pairs_v5/*.json -text
+/data/obstacle_pairs_v5/*.jsonl -text
+/data/obstacle_pairs_v5/SHA256SUMS -text

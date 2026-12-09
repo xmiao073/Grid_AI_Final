@@ -7,7 +7,14 @@ __pycache__/
 *.pth
 pytorch_model*.bin
 training_args.bin
-/data/
+/data/*
+!/data/obstacle_pairs_v5/
+/data/obstacle_pairs_v5/*
+!/data/obstacle_pairs_v5/verification_train.jsonl
+!/data/obstacle_pairs_v5/verification_dev.jsonl
+!/data/obstacle_pairs_v5/manifest.json
+!/data/obstacle_pairs_v5/pair_mapping_150.jsonl
+!/data/obstacle_pairs_v5/SHA256SUMS
 /external/
 !/external/
 /external/*
@@ -18,3 +25,10 @@ training_args.bin
 /artifacts/
 /runs/
 results/**/records.jsonl
+
+# Member B checkpoint provenance (weights remain in source LFS/storage).
+!/artifacts/
+/artifacts/*
+!/artifacts/member_b_v9/
+/artifacts/member_b_v9/*
+!/artifacts/member_b_v9/checkpoint_manifest.json

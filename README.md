@@ -20,7 +20,7 @@ also includes an independently trained no-feedback Repair baseline.
 
 - [Run the pipeline, obtain assets, and reproduce the comparison](docs/PIPELINE_RUNBOOK.md)
 - [Archived experiment results and migration acceptance](results/FINAL_PIPELINE_RESULTS.md)
-- [Member B training handoff and remaining reproduction inputs](docs/member_b_v9_handoff/README.md)
+- [Member B training handoff and original data provenance](docs/member_b_v9_handoff/README.md)
 
 From the repository root, install the test dependencies and run the suite:
 

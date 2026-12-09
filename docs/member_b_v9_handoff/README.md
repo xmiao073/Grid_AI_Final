@@ -21,6 +21,10 @@ awk '$2 ~ /^docs\// {print}' docs/member_b_v9_handoff/SHA256SUMS | sha256sum -c 
 - Generator 训练了 3 轮、750 步，使用 Train2000 和 Dev100。[训练报告](../../results/generation_trace_v9/run_report.json) · [结构化训练日志](../../results/generation_trace_v9/train_log.json) · [Slurm 输出](logs/gen_trace_853633.out) · [Slurm stderr](logs/gen_trace_853633.err)
 - Verifier 动作模型使用 Train1000 和 Dev50，总共训练 3 轮，第 2 轮入选。训练与 Dev 的数据 SHA-256 与 Slurm 输出一致。[训练报告](../../results/generator_v9_verifier_text_v9_dev100/movement_training_report.json) · [Slurm 输出](logs/verify_text_909760.out) · [Slurm stderr（空文件）](logs/verify_text_909760.err)
 
+### 本次原始材料补充
+
+[原始数据、完整映射、目录结构和模型来源](DATA_PROVENANCE.md)已补齐。运行 `python scripts/verifier_training/verify_provenance.py` 校验本次交付。
+
 ### TextVerifierV9 训练复现
 
 授权服务器中的 B 交接归档已找到以下原件。用归档中的构建器重新构建后，Train、Dev 和 manifest 均与归档逐字节一致，两个数据哈希与作业 `909760` 一致。

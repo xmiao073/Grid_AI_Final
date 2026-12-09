@@ -1,0 +1,16 @@
+{
+  "original_data_hashes": "match Job 909760 training report",
+  "train_rows": 1000,
+  "dev_rows": 50,
+  "pairs": 150,
+  "executor_label_checks": "passed all 1050 rows",
+  "pair_mapping_checks": "passed all 150 pairs",
+  "pairing_algorithm_ast_comparison": "unchanged except CLI input paths/imports",
+  "pytest": {
+    "passed": 99,
+    "failed": 3,
+    "limitation": "Three pre-existing Git LFS pointer tests fail on Windows CRLF; same failures reproduced on unchanged main snapshot."
+  },
+  "trace_v1": "excluded",
+  "retraining_performed": false
+}
