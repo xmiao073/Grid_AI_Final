@@ -59,7 +59,7 @@ def _locked_executor_threshold() -> float:
 def validate_locked_config(config: dict) -> None:
     """Fail closed if a supposedly locked V6 model/data/decoding identity drifts."""
     expected_top = {
-        "protocol_id": "project6-v9-v9-v6-posthoc-20261201",
+        "protocol_id": "project6-v9-v9-v6-final-20261209",
         "status": "locked",
         "evaluation_status": "posthoc_exposed_test",
         "dataset_freeze_id": "project6-6x6-seed42-20261116",
@@ -70,7 +70,7 @@ def validate_locked_config(config: dict) -> None:
         "test_examples": {"id": 162, "ood": 162},
         "epochs": {"generation": 3, "verification": 3, "repair": 3},
         "decoding": LOCKED_DECODING,
-        "conditions": ["direct", "self_feedback", "executor_feedback", "no_feedback"],
+        "conditions": ["direct", "self_feedback", "executor_feedback"],
     }
     for key, expected in expected_top.items():
         if config.get(key) != expected:
@@ -84,15 +84,6 @@ def validate_locked_config(config: dict) -> None:
             or model.get("base_model_family") != "google/flan-t5-base"
         ):
             raise ValueError(f"V6 {task} model identity differs from locked protocol")
-    no_feedback = config["no_feedback_repair"]
-    if (
-        no_feedback.get("checkpoint_sha256")
-        != "fc43ee9d18fb9e63c7874c1f7dbb29f7a2ae2b8a7bff7816af4c015954f48d46"
-        or no_feedback.get("revision") != revision
-        or no_feedback.get("output_format") != "trace_only"
-        or no_feedback.get("prompt_protocol") != "feedback_localized_v1"
-    ):
-        raise ValueError("V6 no-feedback baseline identity/settings differ from locked protocol")
     for stage, expected_sha in LOCKED_INPUT_SHA256.items():
         if config["inputs"][stage].get("sha256") != expected_sha:
             raise ValueError(f"V6 {stage} data identity differs from locked protocol")
@@ -175,15 +166,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--verifier-checkpoint", type=Path)
     parser.add_argument("--verifier-base-checkpoint", type=Path)
     parser.add_argument("--repair-checkpoint", type=Path)
-    parser.add_argument("--no-feedback-repair-checkpoint", type=Path)
     parser.add_argument(
         "--executor-only", action="store_true",
-        help="Run the selected Executor-feedback branch without historical baselines.",
+        help="Run only the Executor-feedback branch.",
     )
     parser.add_argument("--device", default="cuda:0")
     args = parser.parse_args(argv)
-    if args.executor_only and args.no_feedback_repair_checkpoint is not None:
-        parser.error("--no-feedback-repair-checkpoint is only used by the archived comparison")
 
     config_path = resolve_path(args.config)
     config = json.loads(config_path.read_text(encoding="utf-8"))
@@ -224,23 +212,7 @@ def main(argv: list[str] | None = None) -> int:
         config["text_verifier_v9"]["base_flan_sha256"],
         "Flan-T5 base checkpoint",
     )
-    baseline_args = []
     conditions = ["executor_feedback"] if args.executor_only else config["conditions"]
-    if "no_feedback" in conditions:
-        no_feedback_spec = config["no_feedback_repair"]
-        no_feedback_checkpoint = _path_override(
-            args.no_feedback_repair_checkpoint, no_feedback_spec["checkpoint"]
-        )
-        verify_checkpoint(
-            no_feedback_checkpoint,
-            no_feedback_spec["checkpoint_sha256"],
-            "no-feedback Repair checkpoint",
-        )
-        baseline_args = [
-            "--no-feedback-repair-checkpoint", str(no_feedback_checkpoint),
-            "--no-feedback-repair-output-format", no_feedback_spec["output_format"],
-            "--no-feedback-repair-prompt-protocol", no_feedback_spec["prompt_protocol"],
-        ]
 
     output_root = resolve_path(args.output_root)
     variant = "executor" if args.executor_only else "live"
@@ -280,7 +252,6 @@ def main(argv: list[str] | None = None) -> int:
         str(config["decoding"]["verifier_max_new_tokens"]),
         "--repair-max-new-tokens",
         str(config["decoding"]["repair_max_new_tokens"]),
-        *baseline_args,
         "--conditions",
         *conditions,
         "--device",

@@ -168,7 +168,7 @@ def build_feedback_localized_repair_prompt(
     feedback_source: str,
     verifier_feedback: dict[str, Any] | None,
 ) -> str:
-    """Build the feedback-aware suffix-repair prompt used by Repair v4.
+    """Build a feedback-aware suffix-repair prompt.
 
     The no-feedback view deliberately contains no derived error location.  A
     feedback-enabled view states the valid prefix and resume position so the

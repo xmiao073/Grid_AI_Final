@@ -1,4 +1,4 @@
-"""Reformat the fixed v4 Train/Dev candidates as resume-state Trace tasks."""
+"""Reformat the fixed Train/Dev candidates as resume-state Trace tasks."""
 import argparse
 import hashlib
 import json
@@ -15,6 +15,8 @@ from src.executor.executor import execute_plan
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--source', type=Path, required=True,
+                        help='Authorized directory of matched Executor-feedback candidate rows.')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     if args.output.exists():
@@ -22,7 +24,7 @@ def main():
     manifest = {'protocol': 'resume_trace_v1', 'seed': 42, 'splits': {}}
     environments = {}
     for split in ('train', 'dev'):
-        source = ROOT / f'data/repair_feedback_localized_v4/executor_feedback/repair_{split}.jsonl'
+        source = args.source / f'repair_{split}.jsonl'
         rows, terminal = [], 0
         originals = read_jsonl(source)
         environments[split] = {r['environment_id'] for r in originals}

@@ -1,5 +1,5 @@
 {
-  "protocol_id": "project6-v9-v9-v6-posthoc-20261201",
+  "protocol_id": "project6-v9-v9-v6-final-20261209",
   "status": "locked",
   "evaluation_status": "posthoc_exposed_test",
   "dataset_freeze_id": "project6-6x6-seed42-20261116",
@@ -35,13 +35,6 @@
     "base_flan_sha256": "1dfb70afdcedceb9f9fae2f9b68e004ad934361fb35b9b2bd50b45ea90790fc8",
     "coordinate_threshold": -0.2637810707092285
   },
-  "no_feedback_repair": {
-    "checkpoint": "external/repair_v4_no_feedback/checkpoint-final",
-    "checkpoint_sha256": "fc43ee9d18fb9e63c7874c1f7dbb29f7a2ae2b8a7bff7816af4c015954f48d46",
-    "revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
-    "output_format": "trace_only",
-    "prompt_protocol": "feedback_localized_v1"
-  },
   "inputs": {
     "smoke": {
       "path": "artifacts/generation_trace_v9/data/transformed_dev.jsonl",
@@ -74,5 +67,5 @@
     "repair_prompt_protocol": "resume_trace_v1",
     "repair_output_format": "trace_only"
   },
-  "conditions": ["direct", "self_feedback", "executor_feedback", "no_feedback"]
+  "conditions": ["direct", "self_feedback", "executor_feedback"]
 }

@@ -13,8 +13,7 @@
     "generator_max_new_tokens": 128,
     "verifier_max_new_tokens": 128,
     "repair_max_new_tokens": 128,
-    "repair_prompt_protocol": "resume_trace_v1",
-    "no_feedback_repair_prompt_protocol": "feedback_localized_v1"
+    "repair_prompt_protocol": "resume_trace_v1"
   },
   "summary": {
     "input_rows": 162,
@@ -278,102 +277,6 @@
                 39
               ],
               "optimality_scored": 30,
-              "verification_scored": 0
-            }
-          },
-          "success": {
-            "examples": 123,
-            "success_rate": 1,
-            "feasibility": 1,
-            "verification_macro_f1": null,
-            "first_error_accuracy": null,
-            "repair_success_rate": null,
-            "end_to_end_success_rate": 1,
-            "mean_optimality": 0.9872241579558653,
-            "counts": {
-              "success": [
-                123,
-                123
-              ],
-              "feasible": [
-                123,
-                123
-              ],
-              "repair_success": [
-                0,
-                0
-              ],
-              "optimality_scored": 123,
-              "verification_scored": 0
-            }
-          }
-        }
-      },
-      "no_feedback": {
-        "metrics": {
-          "examples": 162,
-          "success_rate": 0.7592592592592593,
-          "feasibility": 0.7592592592592593,
-          "verification_macro_f1": null,
-          "first_error_accuracy": null,
-          "repair_success_rate": 0,
-          "end_to_end_success_rate": 0.7592592592592593,
-          "mean_optimality": 0.9872241579558653,
-          "counts": {
-            "success": [
-              123,
-              162
-            ],
-            "feasible": [
-              123,
-              162
-            ],
-            "repair_success": [
-              0,
-              39
-            ],
-            "optimality_scored": 123,
-            "verification_scored": 0
-          }
-        },
-        "path_outcomes": {
-          "repair_attempts": 39,
-          "recovered_failures": 0,
-          "regressed_successes": 0
-        },
-        "error_reason_accuracy": null,
-        "error_reason_counts": [
-          0,
-          0
-        ],
-        "candidate_reason_counts": {
-          "success": 123,
-          "obstacle_collision": 39
-        },
-        "metrics_by_candidate_reason": {
-          "obstacle_collision": {
-            "examples": 39,
-            "success_rate": 0,
-            "feasibility": 0,
-            "verification_macro_f1": null,
-            "first_error_accuracy": null,
-            "repair_success_rate": 0,
-            "end_to_end_success_rate": 0,
-            "mean_optimality": null,
-            "counts": {
-              "success": [
-                0,
-                39
-              ],
-              "feasible": [
-                0,
-                39
-              ],
-              "repair_success": [
-                0,
-                39
-              ],
-              "optimality_scored": 0,
               "verification_scored": 0
             }
           },

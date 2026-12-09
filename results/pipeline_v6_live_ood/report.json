@@ -13,8 +13,7 @@
     "generator_max_new_tokens": 128,
     "verifier_max_new_tokens": 128,
     "repair_max_new_tokens": 128,
-    "repair_prompt_protocol": "resume_trace_v1",
-    "no_feedback_repair_prompt_protocol": "feedback_localized_v1"
+    "repair_prompt_protocol": "resume_trace_v1"
   },
   "summary": {
     "input_rows": 162,
@@ -223,75 +222,6 @@
                 162
               ],
               "optimality_scored": 152,
-              "verification_scored": 0
-            }
-          }
-        }
-      },
-      "no_feedback": {
-        "metrics": {
-          "examples": 162,
-          "success_rate": 0.5185185185185185,
-          "feasibility": 0.654320987654321,
-          "verification_macro_f1": null,
-          "first_error_accuracy": null,
-          "repair_success_rate": 0.5185185185185185,
-          "end_to_end_success_rate": 0.5185185185185185,
-          "mean_optimality": 0.9371882086167802,
-          "counts": {
-            "success": [
-              84,
-              162
-            ],
-            "feasible": [
-              106,
-              162
-            ],
-            "repair_success": [
-              84,
-              162
-            ],
-            "optimality_scored": 84,
-            "verification_scored": 0
-          }
-        },
-        "path_outcomes": {
-          "repair_attempts": 162,
-          "recovered_failures": 84,
-          "regressed_successes": 0
-        },
-        "error_reason_accuracy": null,
-        "error_reason_counts": [
-          0,
-          0
-        ],
-        "candidate_reason_counts": {
-          "goal_not_reached": 162
-        },
-        "metrics_by_candidate_reason": {
-          "goal_not_reached": {
-            "examples": 162,
-            "success_rate": 0.5185185185185185,
-            "feasibility": 0.654320987654321,
-            "verification_macro_f1": null,
-            "first_error_accuracy": null,
-            "repair_success_rate": 0.5185185185185185,
-            "end_to_end_success_rate": 0.5185185185185185,
-            "mean_optimality": 0.9371882086167802,
-            "counts": {
-              "success": [
-                84,
-                162
-              ],
-              "feasible": [
-                106,
-                162
-              ],
-              "repair_success": [
-                84,
-                162
-              ],
-              "optimality_scored": 84,
               "verification_scored": 0
             }
           }
