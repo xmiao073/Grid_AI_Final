@@ -15,7 +15,13 @@ validated with an RTX A6000, PyTorch 2.6.0+cu124 and Transformers 4.57.6.
 Install the remaining Python packages with
 `python -m pip install -r requirements-project6.txt`.
 
-Ask the team for access to the project GPU storage. Paths below are relative
+Generator v9, Verifier v7 (including the step head), Resume Trace Repair v6,
+and the original Flan-T5-base snapshot are included through Git LFS. See
+[MODEL_ASSETS.md](MODEL_ASSETS.md) for download and checksum instructions.
+The independent no-feedback V6 checkpoint and frozen evaluation inputs remain
+external. The historical V4 no-feedback checkpoint is also not included.
+
+For the remaining external assets, ask the team for access to the project GPU storage. Paths below are relative
 to the authorized account's project storage root. Supply full checkpoint
 directories with model, config and tokenizer files. The lock verifies the
 model and data bytes before running. The Flan snapshot's full file manifest
