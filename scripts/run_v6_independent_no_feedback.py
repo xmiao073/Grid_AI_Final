@@ -17,7 +17,6 @@ from src.models.output_parser import parse_trace
 from src.models.prompts import grid_text
 from src.part1.data import read_jsonl, write_jsonl
 
-SOURCE = ROOT / "data/repair_feedback_localized_v4/no_feedback"
 GENERATOR_SHA = "bbf45876009d69b0907a36066ae55404496f34455175f18c3ae934df49aafaf9"
 INDEPENDENT_V6_SHA = "fb2467ad8b3a6a41ddea0c9845e5cad4951421be6f43962b7dc79f15f99c5d48"
 TRAINING_FILES = {
@@ -148,7 +147,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     prepare_parser = commands.add_parser("prepare")
-    prepare_parser.add_argument("--source", type=Path, default=SOURCE)
+    prepare_parser.add_argument("--source", type=Path, required=True,
+                                help="Authorized directory of matched no-feedback candidate rows.")
     train_parser = commands.add_parser("train")
     train_parser.add_argument("--generator-checkpoint", type=Path, required=True)
     train_parser.add_argument("--data", type=Path, required=True)

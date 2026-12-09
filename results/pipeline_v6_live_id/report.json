@@ -13,8 +13,7 @@
     "generator_max_new_tokens": 128,
     "verifier_max_new_tokens": 128,
     "repair_max_new_tokens": 128,
-    "repair_prompt_protocol": "resume_trace_v1",
-    "no_feedback_repair_prompt_protocol": "feedback_localized_v1"
+    "repair_prompt_protocol": "resume_trace_v1"
   },
   "summary": {
     "input_rows": 162,
@@ -385,129 +384,6 @@
                 15
               ],
               "optimality_scored": 14,
-              "verification_scored": 0
-            }
-          }
-        }
-      },
-      "no_feedback": {
-        "metrics": {
-          "examples": 162,
-          "success_rate": 0.6049382716049383,
-          "feasibility": 0.6851851851851852,
-          "verification_macro_f1": null,
-          "first_error_accuracy": null,
-          "repair_success_rate": 0.6049382716049383,
-          "end_to_end_success_rate": 0.6049382716049383,
-          "mean_optimality": 0.961345966958212,
-          "counts": {
-            "success": [
-              98,
-              162
-            ],
-            "feasible": [
-              111,
-              162
-            ],
-            "repair_success": [
-              98,
-              162
-            ],
-            "optimality_scored": 98,
-            "verification_scored": 0
-          }
-        },
-        "path_outcomes": {
-          "repair_attempts": 162,
-          "recovered_failures": 98,
-          "regressed_successes": 0
-        },
-        "error_reason_accuracy": null,
-        "error_reason_counts": [
-          0,
-          0
-        ],
-        "candidate_reason_counts": {
-          "goal_not_reached": 119,
-          "obstacle_collision": 28,
-          "out_of_bounds": 15
-        },
-        "metrics_by_candidate_reason": {
-          "goal_not_reached": {
-            "examples": 119,
-            "success_rate": 0.6386554621848739,
-            "feasibility": 0.7394957983193278,
-            "verification_macro_f1": null,
-            "first_error_accuracy": null,
-            "repair_success_rate": 0.6386554621848739,
-            "end_to_end_success_rate": 0.6386554621848739,
-            "mean_optimality": 0.95015664160401,
-            "counts": {
-              "success": [
-                76,
-                119
-              ],
-              "feasible": [
-                88,
-                119
-              ],
-              "repair_success": [
-                76,
-                119
-              ],
-              "optimality_scored": 76,
-              "verification_scored": 0
-            }
-          },
-          "obstacle_collision": {
-            "examples": 28,
-            "success_rate": 0.39285714285714285,
-            "feasibility": 0.39285714285714285,
-            "verification_macro_f1": null,
-            "first_error_accuracy": null,
-            "repair_success_rate": 0.39285714285714285,
-            "end_to_end_success_rate": 0.39285714285714285,
-            "mean_optimality": 1,
-            "counts": {
-              "success": [
-                11,
-                28
-              ],
-              "feasible": [
-                11,
-                28
-              ],
-              "repair_success": [
-                11,
-                28
-              ],
-              "optimality_scored": 11,
-              "verification_scored": 0
-            }
-          },
-          "out_of_bounds": {
-            "examples": 15,
-            "success_rate": 0.7333333333333333,
-            "feasibility": 0.8,
-            "verification_macro_f1": null,
-            "first_error_accuracy": null,
-            "repair_success_rate": 0.7333333333333333,
-            "end_to_end_success_rate": 0.7333333333333333,
-            "mean_optimality": 1,
-            "counts": {
-              "success": [
-                11,
-                15
-              ],
-              "feasible": [
-                12,
-                15
-              ],
-              "repair_success": [
-                11,
-                15
-              ],
-              "optimality_scored": 11,
               "verification_scored": 0
             }
           }

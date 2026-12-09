@@ -21,7 +21,14 @@ from scripts import run_v6_locked_evaluation
 CONFIG_PATH = ROOT / "configs/pipeline_v6_posthoc_locked.json"
 
 
-def test_executor_smoke_only_verifies_selected_model_weights(monkeypatch, tmp_path):
+@pytest.mark.parametrize(
+    ("extra_args", "conditions"),
+    [
+        (["--executor-only"], ["executor_feedback"]),
+        ([], ["direct", "self_feedback", "executor_feedback"]),
+    ],
+)
+def test_smoke_only_verifies_selected_model_weights(monkeypatch, tmp_path, extra_args, conditions):
     verified = []
     inputs = []
     commands = []
@@ -33,7 +40,7 @@ def test_executor_smoke_only_verifies_selected_model_weights(monkeypatch, tmp_pa
     monkeypatch.setattr(run_v6_locked_evaluation.subprocess, "run",
                         lambda command, **kwargs: commands.append(command))
 
-    assert main(["--stage", "smoke", "--executor-only", "--data", str(data),
+    assert main(["--stage", "smoke", *extra_args, "--data", str(data),
                  "--output-root", str(tmp_path)]) == 0
     config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     assert inputs == [(data, config["inputs"]["smoke"]["sha256"], "smoke input data")]
@@ -41,7 +48,7 @@ def test_executor_smoke_only_verifies_selected_model_weights(monkeypatch, tmp_pa
     assert verified == ["generation checkpoint", "verification checkpoint",
                         "repair checkpoint", "Flan-T5 base checkpoint"]
     command, = commands
-    assert command[command.index("--conditions") + 1:command.index("--device")] == ["executor_feedback"]
+    assert command[command.index("--conditions") + 1:command.index("--device")] == conditions
     assert "--no-feedback-repair-checkpoint" not in command
     assert command[command.index("--limit") + 1] == "3"
     assert "--confirm-frozen-test" not in command
@@ -49,7 +56,7 @@ def test_executor_smoke_only_verifies_selected_model_weights(monkeypatch, tmp_pa
 
 def test_v6_locked_config_preserves_protocol_and_uses_portable_paths():
     config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
-    assert config["protocol_id"] == "project6-v9-v9-v6-posthoc-20261201"
+    assert config["protocol_id"] == "project6-v9-v9-v6-final-20261209"
     assert config["status"] == "locked"
     assert config["evaluation_status"] == "posthoc_exposed_test"
     assert config["seed"] == 42
@@ -68,9 +75,8 @@ def test_v6_locked_config_preserves_protocol_and_uses_portable_paths():
     assert config["task_models"]["repair"]["checkpoint_sha256"] == (
         "aaa1a63abf0da7fa18c972113f002f42b11d7538c77d179cef308e6d416ebbea"
     )
-    assert config["no_feedback_repair"]["checkpoint_sha256"] == (
-        "fc43ee9d18fb9e63c7874c1f7dbb29f7a2ae2b8a7bff7816af4c015954f48d46"
-    )
+    assert config["conditions"] == ["direct", "self_feedback", "executor_feedback"]
+    assert "no_feedback_repair" not in config
     assert config["decoding"] == {
         "do_sample": False,
         "num_beams": 1,
@@ -120,11 +126,12 @@ def test_archived_v6_candidate_results_keep_posthoc_status(stage, condition):
     assert report["summary"]["error_rows"] == 0
     assert report["summary"]["conditions"]["direct"]["metrics"]["counts"]["success"] == [0, 162]
     expected_successes = {
-        "id": {"self_feedback": 139, "executor_feedback": 148, "no_feedback": 98},
-        "ood": {"self_feedback": 146, "executor_feedback": 152, "no_feedback": 84},
+        "id": {"self_feedback": 139, "executor_feedback": 148},
+        "ood": {"self_feedback": 146, "executor_feedback": 152},
     }
     for name, successes in expected_successes[stage].items():
         assert report["summary"]["conditions"][name]["metrics"]["counts"]["success"] == [successes, 162]
+    assert set(report["summary"]["conditions"]) == {"direct", "self_feedback", "executor_feedback"}
 
 
 def test_archived_v6_generator_result_is_separate_posthoc_run():
@@ -141,7 +148,7 @@ def test_archived_v6_generator_result_is_separate_posthoc_run():
     assert report["summary"]["conditions"]["direct"]["metrics"]["counts"]["success"] == [123, 162]
     assert report["summary"]["conditions"]["self_feedback"]["metrics"]["counts"]["success"] == [147, 162]
     assert report["summary"]["conditions"]["executor_feedback"]["metrics"]["counts"]["success"] == [153, 162]
-    assert report["summary"]["conditions"]["no_feedback"]["metrics"]["counts"]["success"] == [123, 162]
+    assert set(report["summary"]["conditions"]) == {"direct", "self_feedback", "executor_feedback"}
 
 
 def test_path_override_resolves_without_changing_project_root(tmp_path: Path):

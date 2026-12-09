@@ -119,11 +119,6 @@ def audit(root: Path = ROOT) -> dict:
          config["task_models"]["repair"]["checkpoint_sha256"]),
         ("Flan-T5 base model", str(Path(config["text_verifier_v9"]["base_checkpoint"]) / "model.safetensors"),
          config["text_verifier_v9"]["base_flan_sha256"]),
-        ("V4 no-feedback Repair baseline", checkpoint_file(config["no_feedback_repair"]),
-         config["no_feedback_repair"]["checkpoint_sha256"]),
-        ("V4 Verification trace v1 model",
-         "artifacts/verification_trace_v1/checkpoint-final/model.safetensors",
-         "c125484941f4744540cfd250ade8ca1d921f0efb8d6a88fa22a03cc083a474f1"),
     ]
     artifacts = [
         inspect_artifact(name, filename, expected, root=root, git_common=common)

@@ -15,7 +15,9 @@ validated with an RTX A6000, PyTorch 2.6.0+cu124 and Transformers 4.57.6.
 Install the remaining Python packages with
 `python -m pip install -r requirements-project6.txt`.
 
-Ask the team for access to the project GPU storage. Paths below are relative
+Ask the team for SSH access to the authorized project GPU storage. The
+[Repair reproduction index](REPAIR_REPRODUCTION.md) lists the original
+training and evaluation files and verified digests. Paths below are relative
 to the authorized account's project storage root. Supply full checkpoint
 directories with model, config and tokenizer files. The lock verifies the
 model and data bytes before running. The Flan snapshot's full file manifest
@@ -56,10 +58,9 @@ python scripts/run_v6_locked_evaluation.py --stage smoke --executor-only \
 
 `smoke` runs the first three rows of the hash-verified Dev100. For
 `--stage dev`, keep that input. For `id`, `ood` or `generation`, pass the
-corresponding file in the table. The historical lock preserves the V4
-no-feedback path for the December 1 archived comparison. Use `--executor-only`
-for the selected system and the separate entry point below for the final
-no-feedback comparison.
+corresponding file in the table. Omit `--executor-only` to compare Direct,
+Self-feedback, and Executor-feedback. Run the independently trained
+no-feedback comparison through the separate entry point below.
 
 ## Independent no-feedback comparison
 
@@ -89,9 +90,11 @@ manifest at `data/repair_v6_resume/`. Obtain the approved training assets
 from the team before retraining. The Generator training entry point is
 documented in [its source package](../generation_trace_v9/README.md).
 
-To prepare the independent V6 training data, use
-`scripts/run_v6_independent_no_feedback.py prepare --source "$ARCHIVE/data/repair_feedback_localized_v4/no_feedback" --output "$RUNS/no-feedback-data"`.
-The runner checks the hashes of the 500 Train and 50 Dev rows it produces.
-Use its `train` command with the locked Generator and the prepared files.
+The [Repair reproduction index](REPAIR_REPRODUCTION.md#independent-repair-v6-no-feedback)
+identifies the original prepared Train and Dev files. Pass their directory
+to the independent runner's `train --data` option and use the locked Generator
+checkpoint. To regenerate these files from the matched candidate inputs,
+pass the authorized candidate directory to `prepare --source`. Both commands
+check the prepared data hashes.
 The [B handoff](member_b_v9_handoff/README.md) documents the verified 909760
 inputs and how to rebuild its training set in the authoring environment.
