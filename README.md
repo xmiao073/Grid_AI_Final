@@ -19,6 +19,7 @@ Repair uses Executor feedback to regenerate the suffix. The final report
 also includes an independently trained no-feedback Repair baseline.
 
 - [Run the pipeline, obtain assets, and reproduce the comparison](docs/PIPELINE_RUNBOOK.md)
+- [Recovered data inventory, checksums, and protected storage locations](docs/DATA_MIGRATION_INVENTORY.md)
 - [Archived experiment results and migration acceptance](results/FINAL_PIPELINE_RESULTS.md)
 - [Member B training handoff and original data provenance](docs/member_b_v9_handoff/README.md)
 

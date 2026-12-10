@@ -35,6 +35,12 @@ and Apache 2.0 license are under [external/flan-t5-base](../external/flan-t5-bas
 | Job 909760 training package | `verifier_v5_teammate_20261127/verifier_v5_teammate_handoff`, final input under `outputs/obstacle_pairs_v5_direct_20261127_143426/data` |
 | Derived 150-pair ID mapping | `AIAA4051/grid-final-acceptance.5jl819/verifier-pairs-rebuilt/pair-id-map.jsonl` |
 
+Generator Dev100 and the approved Repair training inputs are now versioned in
+this repository. The frozen Repair ID/OOD and Generation held-out JSONL files
+remain outside the public repository. Their exact row counts, SHA-256 values,
+and authorized CUDA locations are recorded in
+[the data migration inventory](DATA_MIGRATION_INVENTORY.md).
+
 Use a private, writable destination for full run outputs. The frozen inputs
 listed here are the source project's previously exposed test sets. Follow the
 target README's separate Blind Test v1 procedure.
@@ -83,11 +89,12 @@ provide its actual expected digest using `--checkpoint-sha256`.
 
 ## Optional retraining inputs
 
-The source commit `9bbd721` archives the Generator transformed Train/Dev and
-dataset IDs at `artifacts/generation_trace_v9/`, and Repair v6 Train/Dev and
-manifest at `data/repair_v6_resume/`. Obtain the approved training assets
-from the team before retraining. The Generator training entry point is
-documented in [its source package](../generation_trace_v9/README.md).
+Generator Dev100 is archived at
+`artifacts/generation_trace_v9/data/transformed_dev.jsonl`. Repair's paired
+training views are under `data/repair_feedback_localized_v4/`, and the exact
+Resume Trace v6 checkpoint inputs are under `data/repair_v6_resume/`.
+The Generator training entry point is documented in
+[its source package](../generation_trace_v9/README.md).
 
 To prepare the independent V6 training data, use
 `scripts/run_v6_independent_no_feedback.py prepare --source "$ARCHIVE/data/repair_feedback_localized_v4/no_feedback" --output "$RUNS/no-feedback-data"`.
