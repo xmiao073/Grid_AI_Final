@@ -4,9 +4,10 @@ The final system uses Generator v9, TextVerifierV9 (Member B), and Resume
 Trace Repair v6. TextVerifierV9 combines the Verifier v7 movement encoder and
 step head with a coordinate scorer from the original Flan-T5-base snapshot.
 The Executor-feedback condition uses the symbolic Executor diagnosis to
-retain the valid prefix and generate a suffix. The independent Repair v6
-baseline receives the grid and candidate path and regenerates the full trace
-without a diagnosis.
+retain the valid prefix and generate a suffix. The controlled feedback
+ablation runs No-feedback, Self-feedback, and Executor-feedback through one
+shared Repair v6 checkpoint. The independent Repair v6 baseline remains a
+separate, historically useful system comparison.
 
 ## Environment and assets
 
@@ -61,6 +62,39 @@ no-feedback path for the December 1 archived comparison. Use `--executor-only`
 for the selected system and the separate entry point below for the final
 no-feedback comparison.
 
+## Controlled same-checkpoint feedback ablation
+
+Use this experiment for a controlled inference-time comparison. All three
+conditions share one Repair V6 checkpoint and decoding configuration:
+
+- No-feedback resumes at step 0, sees no diagnosis, and preserves no prefix.
+- Self-feedback uses the archived TextVerifierV9 diagnosis.
+- Executor-feedback recomputes the symbolic Executor diagnosis.
+
+The input files are the authorized archived `records.jsonl` outputs because
+they contain the paired candidate plus the archived Self-feedback diagnosis.
+They are protected evaluation artifacts and must not be committed.
+
+```bash
+REPAIR="$ARCHIVE/results/repair_v6_resume/checkpoint-final"
+python scripts/run_fair_v6_feedback_ablation.py \
+  --id-archive "$ARCHIVE/results/pipeline_v6_live_id/records.jsonl" \
+  --ood-archive "$ARCHIVE/results/pipeline_v6_live_ood/records.jsonl" \
+  --checkpoint "$REPAIR" \
+  --output "$RUNS/fair-v6-feedback-ablation" \
+  --device cuda:0 \
+  --batch-size 24 \
+  --beams 4
+```
+
+The runner writes `records.jsonl` and `report.json` to the private output
+directory. Publish only the aggregate report after replacing local paths and
+confirming that no protected rows are included. The checked-in aggregate and
+interpretation are under
+[`results/fair_v6_feedback_ablation`](../results/fair_v6_feedback_ablation/README.md).
+The published CPU run produced ID 132/139/148 and OOD 132/146/152 for
+No-feedback/Self-feedback/Executor-feedback, respectively.
+
 ## Independent no-feedback comparison
 
 ```bash
@@ -76,7 +110,9 @@ for split in id ood; do
 done
 ```
 
-The independent evaluator verifies the archived checkpoint SHA-256 by default.
+This is a system-level comparison with a separately trained checkpoint, not
+the controlled same-checkpoint feedback ablation above. The independent
+evaluator verifies the archived checkpoint SHA-256 by default.
 It records the input, checkpoint and evaluator hashes. Beam width is four,
 with a maximum of 128 new tokens. For a separately retrained checkpoint,
 provide its actual expected digest using `--checkpoint-sha256`.
