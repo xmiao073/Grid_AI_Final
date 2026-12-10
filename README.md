@@ -26,6 +26,7 @@ comparison, not as the controlled feedback ablation.
 - [Final results, controlled V6 ablation, and migration acceptance](results/FINAL_PIPELINE_RESULTS.md)
 - [Controlled V6 feedback-ablation report and interpretation](results/fair_v6_feedback_ablation/README.md)
 - [Member B training handoff and original data provenance](docs/member_b_v9_handoff/README.md)
+- [Migration completion checklist and materials needed from original members](docs/MIGRATION_COMPLETION_CHECKLIST.md)
 
 From the repository root, install the test dependencies and run the suite:
 

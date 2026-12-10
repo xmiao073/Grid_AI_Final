@@ -177,6 +177,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--repair-checkpoint", type=Path)
     parser.add_argument("--no-feedback-repair-checkpoint", type=Path)
     parser.add_argument(
+        "--include-historical-v4-no-feedback", action="store_true",
+        help=("Explicitly include the separately trained historical V4 no-feedback "
+              "baseline; this is not the controlled same-checkpoint V6 ablation."),
+    )
+    parser.add_argument(
         "--executor-only", action="store_true",
         help="Run the selected Executor-feedback branch without historical baselines.",
     )
@@ -184,6 +189,10 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.executor_only and args.no_feedback_repair_checkpoint is not None:
         parser.error("--no-feedback-repair-checkpoint is only used by the archived comparison")
+    if args.executor_only and args.include_historical_v4_no_feedback:
+        parser.error("--executor-only cannot be combined with --include-historical-v4-no-feedback")
+    if args.no_feedback_repair_checkpoint is not None and not args.include_historical_v4_no_feedback:
+        parser.error("--no-feedback-repair-checkpoint requires --include-historical-v4-no-feedback")
 
     config_path = resolve_path(args.config)
     config = json.loads(config_path.read_text(encoding="utf-8"))
@@ -225,7 +234,15 @@ def main(argv: list[str] | None = None) -> int:
         "Flan-T5 base checkpoint",
     )
     baseline_args = []
-    conditions = ["executor_feedback"] if args.executor_only else config["conditions"]
+    conditions = (
+        ["executor_feedback"]
+        if args.executor_only
+        else (
+            config["conditions"]
+            if args.include_historical_v4_no_feedback
+            else [condition for condition in config["conditions"] if condition != "no_feedback"]
+        )
+    )
     if "no_feedback" in conditions:
         no_feedback_spec = config["no_feedback_repair"]
         no_feedback_checkpoint = _path_override(
