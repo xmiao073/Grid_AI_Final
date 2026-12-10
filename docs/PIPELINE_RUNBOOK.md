@@ -57,10 +57,11 @@ python scripts/run_v6_locked_evaluation.py --stage smoke --executor-only \
 
 `smoke` runs the first three rows of the hash-verified Dev100. For
 `--stage dev`, keep that input. For `id`, `ood` or `generation`, pass the
-corresponding file in the table. The historical lock preserves the V4
-no-feedback path for the December 1 archived comparison. Use `--executor-only`
-for the selected system and the separate entry point below for the final
-no-feedback comparison.
+corresponding file in the table. By default, this runner excludes the separately
+trained historical V4 no-feedback baseline. Use `--executor-only` for the
+selected Executor-feedback system. To reproduce the archived V4 comparison,
+explicitly add `--include-historical-v4-no-feedback`; this historical baseline
+is not the controlled same-checkpoint V6 feedback ablation described below.
 
 ## Controlled same-checkpoint feedback ablation
 
@@ -130,4 +131,8 @@ To prepare the independent V6 training data, use
 The runner checks the hashes of the 500 Train and 50 Dev rows it produces.
 Use its `train` command with the locked Generator and the prepared files.
 The [B handoff](member_b_v9_handoff/README.md) documents the verified 909760
-inputs and how to rebuild its training set in the authoring environment.
+inputs and how to rebuild its training set in the authoring environment. The
+Repair V6 training-data source files are not yet included in this repository;
+obtain the exact frozen Train/Dev files and their manifest from the original
+Repair owner before attempting to rebuild or retrain. See the
+[migration completion checklist](MIGRATION_COMPLETION_CHECKLIST.md).
