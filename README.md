@@ -23,6 +23,7 @@ the independently trained no-feedback baseline as a historical system-level
 comparison, not as the controlled feedback ablation.
 
 - [Run the pipeline, obtain assets, and reproduce the comparison](docs/PIPELINE_RUNBOOK.md)
+- [Recovered data inventory, checksums, and protected storage locations](docs/DATA_MIGRATION_INVENTORY.md)
 - [Download the included Git LFS runtime checkpoints](docs/MODEL_ASSETS.md)
 - [Final results, controlled V6 ablation, and migration acceptance](results/FINAL_PIPELINE_RESULTS.md)
 - [Controlled V6 feedback-ablation report and interpretation](results/fair_v6_feedback_ablation/README.md)

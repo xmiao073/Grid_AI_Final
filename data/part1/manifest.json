@@ -1,0 +1,46 @@
+{
+  "protocol_version": "project6-part1-v2",
+  "seed": 42,
+  "counts": {
+    "generation_train": 1000,
+    "generation_dev": 20,
+    "verification_train": 1500,
+    "verification_dev": 90,
+    "repair_train": 1500,
+    "repair_dev": 90,
+    "generation_id_test": 162,
+    "verification_id_test": 200,
+    "verification_ood_test": 162,
+    "repair_id_test": 162,
+    "repair_ood_test": 162
+  },
+  "train_total": 4000,
+  "dev_total": 200,
+  "train_environment_count": 572,
+  "dev_environment_count": 52,
+  "test_environment_count": 162,
+  "environment_intersections": {
+    "train_dev": 0,
+    "train_test": 0,
+    "dev_test": 0
+  },
+  "generation_train_first_action_counts": {
+    "up": 250,
+    "down": 250,
+    "left": 250,
+    "right": 250
+  },
+  "sha256": {
+    "generation_train.jsonl": "7a686983bc2e2608b0e9e2e1b511d93d735b79df70b7e3ed38ed977f9823a756",
+    "generation_dev.jsonl": "f522ded188b1761ced47d79edfca8fbe8d94643b1d7def3c60b2d02db88ad2f0",
+    "verification_train.jsonl": "316991e699ad290f3ccb5021ba5671090728a0864656b0a06c477b279dd9485f",
+    "verification_dev.jsonl": "1d50b783489483f0266bc51beb9b1761d6fb0af49ddc46f3b64ff93950c53980",
+    "repair_train.jsonl": "c146668767971999b0ad592cbaa48179bd52c136b8ec1667a7534b68952560dd",
+    "repair_dev.jsonl": "42cc82b55523bfc2a39a5bd4b178af3c8f7a6a119698caf1e025320fed4721d9",
+    "generation_id_test.jsonl": "295145cf0c082b8e34cefde5d3b272cdcfefbc3335ee6380e326c183f0176f72",
+    "verification_id_test.jsonl": "b53f4545855381ec816b640e2bb3b09589105323cb3b70a4520542420a5e3d1a",
+    "verification_ood_test.jsonl": "4e7ac87c0e27d258f3f54e42386af9491ca58d01ba5a7bf5228c98083ebf631b",
+    "repair_id_test.jsonl": "283bde1bc2cdb1005f32a1929607e1f7051ff56fc61e9d0dabeab0d26e6734c8",
+    "repair_ood_test.jsonl": "3c44fc60da1c8fae58294e958d5dcb1abde81a307196d9dae537720ab38d068d"
+  }
+}
