@@ -4,9 +4,10 @@ The final system uses Generator v9, TextVerifierV9 (Member B), and Resume
 Trace Repair v6. TextVerifierV9 combines the Verifier v7 movement encoder and
 step head with a coordinate scorer from the original Flan-T5-base snapshot.
 The Executor-feedback condition uses the symbolic Executor diagnosis to
-retain the valid prefix and generate a suffix. The independent Repair v6
-baseline receives the grid and candidate path and regenerates the full trace
-without a diagnosis.
+retain the valid prefix and generate a suffix. The controlled feedback
+ablation runs No-feedback, Self-feedback, and Executor-feedback through one
+shared Repair v6 checkpoint. The independent Repair v6 baseline remains a
+separate, historically useful system comparison.
 
 ## Environment and assets
 
@@ -15,7 +16,13 @@ validated with an RTX A6000, PyTorch 2.6.0+cu124 and Transformers 4.57.6.
 Install the remaining Python packages with
 `python -m pip install -r requirements-project6.txt`.
 
-Ask the team for access to the project GPU storage. Paths below are relative
+Generator v9, Verifier v7 (including the step head), Resume Trace Repair v6,
+and the original Flan-T5-base snapshot are included through Git LFS. See
+[MODEL_ASSETS.md](MODEL_ASSETS.md) for download and checksum instructions.
+The independent no-feedback V6 checkpoint and frozen evaluation inputs remain
+external. The historical V4 no-feedback checkpoint is also not included.
+
+For the remaining external assets, ask the team for access to the project GPU storage. Paths below are relative
 to the authorized account's project storage root. Supply full checkpoint
 directories with model, config and tokenizer files. The lock verifies the
 model and data bytes before running. The Flan snapshot's full file manifest
@@ -62,10 +69,44 @@ python scripts/run_v6_locked_evaluation.py --stage smoke --executor-only \
 
 `smoke` runs the first three rows of the hash-verified Dev100. For
 `--stage dev`, keep that input. For `id`, `ood` or `generation`, pass the
-corresponding file in the table. The historical lock preserves the V4
-no-feedback path for the December 1 archived comparison. Use `--executor-only`
-for the selected system and the separate entry point below for the final
-no-feedback comparison.
+corresponding file in the table. By default, this runner excludes the separately
+trained historical V4 no-feedback baseline. Use `--executor-only` for the
+selected Executor-feedback system. To reproduce the archived V4 comparison,
+explicitly add `--include-historical-v4-no-feedback`; this historical baseline
+is not the controlled same-checkpoint V6 feedback ablation described below.
+
+## Controlled same-checkpoint feedback ablation
+
+Use this experiment for a controlled inference-time comparison. All three
+conditions share one Repair V6 checkpoint and decoding configuration:
+
+- No-feedback resumes at step 0, sees no diagnosis, and preserves no prefix.
+- Self-feedback uses the archived TextVerifierV9 diagnosis.
+- Executor-feedback recomputes the symbolic Executor diagnosis.
+
+The input files are the authorized archived `records.jsonl` outputs because
+they contain the paired candidate plus the archived Self-feedback diagnosis.
+They are protected evaluation artifacts and must not be committed.
+
+```bash
+REPAIR="$ARCHIVE/results/repair_v6_resume/checkpoint-final"
+python scripts/run_fair_v6_feedback_ablation.py \
+  --id-archive "$ARCHIVE/results/pipeline_v6_live_id/records.jsonl" \
+  --ood-archive "$ARCHIVE/results/pipeline_v6_live_ood/records.jsonl" \
+  --checkpoint "$REPAIR" \
+  --output "$RUNS/fair-v6-feedback-ablation" \
+  --device cuda:0 \
+  --batch-size 24 \
+  --beams 4
+```
+
+The runner writes `records.jsonl` and `report.json` to the private output
+directory. Publish only the aggregate report after replacing local paths and
+confirming that no protected rows are included. The checked-in aggregate and
+interpretation are under
+[`results/fair_v6_feedback_ablation`](../results/fair_v6_feedback_ablation/README.md).
+The published CPU run produced ID 132/139/148 and OOD 132/146/152 for
+No-feedback/Self-feedback/Executor-feedback, respectively.
 
 ## Independent no-feedback comparison
 
@@ -82,7 +123,9 @@ for split in id ood; do
 done
 ```
 
-The independent evaluator verifies the archived checkpoint SHA-256 by default.
+This is a system-level comparison with a separately trained checkpoint, not
+the controlled same-checkpoint feedback ablation above. The independent
+evaluator verifies the archived checkpoint SHA-256 by default.
 It records the input, checkpoint and evaluator hashes. Beam width is four,
 with a maximum of 128 new tokens. For a separately retrained checkpoint,
 provide its actual expected digest using `--checkpoint-sha256`.
@@ -101,4 +144,8 @@ To prepare the independent V6 training data, use
 The runner checks the hashes of the 500 Train and 50 Dev rows it produces.
 Use its `train` command with the locked Generator and the prepared files.
 The [B handoff](member_b_v9_handoff/README.md) documents the verified 909760
-inputs and how to rebuild its training set in the authoring environment.
+inputs and how to rebuild its training set in the authoring environment. The
+Repair V6 training-data source files are not yet included in this repository;
+obtain the exact frozen Train/Dev files and their manifest from the original
+Repair owner before attempting to rebuild or retrain. See the
+[migration completion checklist](MIGRATION_COMPLETION_CHECKLIST.md).

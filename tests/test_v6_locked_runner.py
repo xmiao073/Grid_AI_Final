@@ -47,6 +47,53 @@ def test_executor_smoke_only_verifies_selected_model_weights(monkeypatch, tmp_pa
     assert "--confirm-frozen-test" not in command
 
 
+def test_default_v6_runner_excludes_historical_v4_no_feedback(monkeypatch, tmp_path):
+    verified = []
+    commands = []
+    monkeypatch.setattr(run_v6_locked_evaluation, "verify_file_hash", lambda *args: None)
+    monkeypatch.setattr(
+        run_v6_locked_evaluation, "verify_checkpoint",
+        lambda path, digest, label, **kwargs: verified.append(label),
+    )
+    monkeypatch.setattr(
+        run_v6_locked_evaluation.subprocess, "run",
+        lambda command, **kwargs: commands.append(command),
+    )
+
+    assert main(["--stage", "smoke", "--data", str(tmp_path / "dev.jsonl"),
+                 "--output-root", str(tmp_path)]) == 0
+
+    command, = commands
+    conditions = command[command.index("--conditions") + 1:command.index("--device")]
+    assert conditions == ["direct", "self_feedback", "executor_feedback"]
+    assert "no-feedback Repair checkpoint" not in verified
+    assert "--no-feedback-repair-checkpoint" not in command
+
+
+def test_historical_v4_no_feedback_requires_explicit_opt_in(monkeypatch, tmp_path):
+    verified = []
+    commands = []
+    monkeypatch.setattr(run_v6_locked_evaluation, "verify_file_hash", lambda *args: None)
+    monkeypatch.setattr(
+        run_v6_locked_evaluation, "verify_checkpoint",
+        lambda path, digest, label, **kwargs: verified.append(label),
+    )
+    monkeypatch.setattr(
+        run_v6_locked_evaluation.subprocess, "run",
+        lambda command, **kwargs: commands.append(command),
+    )
+
+    assert main(["--stage", "smoke", "--include-historical-v4-no-feedback",
+                 "--data", str(tmp_path / "dev.jsonl"),
+                 "--output-root", str(tmp_path)]) == 0
+
+    command, = commands
+    conditions = command[command.index("--conditions") + 1:command.index("--device")]
+    assert conditions == ["direct", "self_feedback", "executor_feedback", "no_feedback"]
+    assert "no-feedback Repair checkpoint" in verified
+    assert "--no-feedback-repair-checkpoint" in command
+
+
 def test_v6_locked_config_preserves_protocol_and_uses_portable_paths():
     config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     assert config["protocol_id"] == "project6-v9-v9-v6-posthoc-20261201"

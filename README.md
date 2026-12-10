@@ -15,13 +15,20 @@ Blind Test v1 preparation is being developed on a dedicated Member A branch. The
 ## Final pipeline
 
 Generator v9 proposes a path, TextVerifierV9 (Member B) diagnoses it, and
-Repair uses Executor feedback to regenerate the suffix. The final report
-also includes an independently trained no-feedback Repair baseline.
+Repair uses feedback-selected resume states to regenerate a suffix. The
+primary feedback ablation now holds the candidate rows, Repair V6 checkpoint,
+Trace prompt, beam width, decoding protocol, and final Executor fixed across
+No-feedback, Self-feedback, and Executor-feedback. The repository also retains
+the independently trained no-feedback baseline as a historical system-level
+comparison, not as the controlled feedback ablation.
 
 - [Run the pipeline, obtain assets, and reproduce the comparison](docs/PIPELINE_RUNBOOK.md)
 - [Recovered data inventory, checksums, and protected storage locations](docs/DATA_MIGRATION_INVENTORY.md)
-- [Archived experiment results and migration acceptance](results/FINAL_PIPELINE_RESULTS.md)
+- [Download the included Git LFS runtime checkpoints](docs/MODEL_ASSETS.md)
+- [Final results, controlled V6 ablation, and migration acceptance](results/FINAL_PIPELINE_RESULTS.md)
+- [Controlled V6 feedback-ablation report and interpretation](results/fair_v6_feedback_ablation/README.md)
 - [Member B training handoff and original data provenance](docs/member_b_v9_handoff/README.md)
+- [Migration completion checklist and materials needed from original members](docs/MIGRATION_COMPLETION_CHECKLIST.md)
 
 From the repository root, install the test dependencies and run the suite:
 

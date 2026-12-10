@@ -1,0 +1,129 @@
+{
+  "experiment": "fair_v6_feedback_localization_ablation",
+  "posthoc_exposed_test": true,
+  "fairness_controls": {
+    "same_checkpoint": true,
+    "same_candidate_rows": true,
+    "same_trace_protocol": true,
+    "same_decoding": true,
+    "no_feedback_control": "resume from original start (step 0); no diagnosis used",
+    "only_treatment": "feedback-selected resume step and error-aware first-action filtering"
+  },
+  "checkpoint": "artifacts/repair_v6_resume/checkpoint-final",
+  "checkpoint_sha256": "aaa1a63abf0da7fa18c972113f002f42b11d7538c77d179cef308e6d416ebbea",
+  "archives": {
+    "id_single_error": {
+      "path": "authorized_source_archive/results/pipeline_v6_live_id/records.jsonl",
+      "sha256": "c3bc7ce0cb8750227676fcb527e9a8ab8246998ea0a4b6c4748f35e1d47083c0"
+    },
+    "ood_double_error": {
+      "path": "authorized_source_archive/results/pipeline_v6_live_ood/records.jsonl",
+      "sha256": "77a6f241972942a8b9b55d486f19de25b5afaee6afa6ef404bc11970e3cadb17"
+    }
+  },
+  "records_public": false,
+  "generated_records_sha256": "8f2d60faf04c1d0743f7c4dbfe5e28839e0665d8cb2c1f54265ad3ef550a41f7",
+  "leakage_audit": {
+    "repair_v6_train_environment_overlap": 0,
+    "repair_v6_dev_environment_overlap": 0,
+    "repair_v6_train_base_sample_overlap": 0,
+    "repair_v6_dev_base_sample_overlap": 0
+  },
+  "decoding": {
+    "device": "cpu",
+    "num_beams": 4,
+    "max_new_tokens": 128,
+    "do_sample": false
+  },
+  "elapsed_seconds": 531.3987950420124,
+  "summary": {
+    "id_single_error": {
+      "no_feedback": {
+        "examples": 162,
+        "success": 132,
+        "success_rate": 0.8148148148148148,
+        "repair_attempts": 162,
+        "parse_failures": 0
+      },
+      "self_feedback": {
+        "examples": 162,
+        "success": 139,
+        "success_rate": 0.8580246913580247,
+        "repair_attempts": 156,
+        "parse_failures": 4
+      },
+      "executor_feedback": {
+        "examples": 162,
+        "success": 148,
+        "success_rate": 0.9135802469135802,
+        "repair_attempts": 160,
+        "parse_failures": 2
+      }
+    },
+    "ood_double_error": {
+      "no_feedback": {
+        "examples": 162,
+        "success": 132,
+        "success_rate": 0.8148148148148148,
+        "repair_attempts": 162,
+        "parse_failures": 0
+      },
+      "self_feedback": {
+        "examples": 162,
+        "success": 146,
+        "success_rate": 0.9012345679012346,
+        "repair_attempts": 161,
+        "parse_failures": 3
+      },
+      "executor_feedback": {
+        "examples": 162,
+        "success": 152,
+        "success_rate": 0.9382716049382716,
+        "repair_attempts": 162,
+        "parse_failures": 0
+      }
+    }
+  },
+  "paired_exact_mcnemar": {
+    "id_single_error": {
+      "no_feedback_vs_self_feedback": {
+        "left_only_success": 11,
+        "right_only_success": 18,
+        "discordant": 29,
+        "exact_two_sided_p": 0.26493089646101
+      },
+      "no_feedback_vs_executor_feedback": {
+        "left_only_success": 3,
+        "right_only_success": 19,
+        "discordant": 22,
+        "exact_two_sided_p": 0.0008554458618164062
+      },
+      "self_feedback_vs_executor_feedback": {
+        "left_only_success": 0,
+        "right_only_success": 9,
+        "discordant": 9,
+        "exact_two_sided_p": 0.00390625
+      }
+    },
+    "ood_double_error": {
+      "no_feedback_vs_self_feedback": {
+        "left_only_success": 6,
+        "right_only_success": 20,
+        "discordant": 26,
+        "exact_two_sided_p": 0.009355306625366211
+      },
+      "no_feedback_vs_executor_feedback": {
+        "left_only_success": 1,
+        "right_only_success": 21,
+        "discordant": 22,
+        "exact_two_sided_p": 1.0967254638671875e-05
+      },
+      "self_feedback_vs_executor_feedback": {
+        "left_only_success": 0,
+        "right_only_success": 6,
+        "discordant": 6,
+        "exact_two_sided_p": 0.03125
+      }
+    }
+  }
+}
