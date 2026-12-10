@@ -2,3 +2,10 @@
 /data/obstacle_pairs_v5/*.json -text
 /data/obstacle_pairs_v5/*.jsonl -text
 /data/obstacle_pairs_v5/SHA256SUMS -text
+
+# Runtime model weights are stored as Git LFS objects.
+/artifacts/generation_trace_v9/checkpoint-final/model.safetensors filter=lfs diff=lfs merge=lfs -text
+/artifacts/verifier_v7/checkpoint-best/model.safetensors filter=lfs diff=lfs merge=lfs -text
+/artifacts/verifier_v7/checkpoint-best/step_head.safetensors filter=lfs diff=lfs merge=lfs -text
+/artifacts/repair_v6_resume/checkpoint-final/model.safetensors filter=lfs diff=lfs merge=lfs -text
+/external/flan-t5-base/model.safetensors filter=lfs diff=lfs merge=lfs -text
