@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" font-family="Helvetica,Arial" fill="#15334a"><rect width="100%" height="100%" fill="white"/><text x="24" y="36" font-size="22" font-weight="bold">Selected repair output across 162 cases per split</text>
+<text x="24" y="86">ID · No feedback</text><rect x="190" y="68" width="484.25" height="24" fill="#65778a"/><text x="686.25" y="86">3,874</text>
+<text x="24" y="128">ID · Self</text><rect x="190" y="110" width="328.25" height="24" fill="#3270af"/><text x="530.25" y="128">2,626</text>
+<text x="24" y="170">ID · Executor</text><rect x="190" y="152" width="321.0" height="24" fill="#007969"/><text x="523.0" y="170">2,568</text>
+<text x="24" y="232">OOD · No feedback</text><rect x="190" y="214" width="484.25" height="24" fill="#65778a"/><text x="686.25" y="232">3,874</text>
+<text x="24" y="274">OOD · Self</text><rect x="190" y="256" width="356.875" height="24" fill="#3270af"/><text x="558.875" y="274">2,855</text>
+<text x="24" y="316">OOD · Executor</text><rect x="190" y="298" width="349.875" height="24" fill="#007969"/><text x="551.875" y="316">2,799</text>
+<text x="24" y="375" font-size="14">Retokenized estimates • Includes failures and skips • Excludes verifier and discarded beams</text></svg>

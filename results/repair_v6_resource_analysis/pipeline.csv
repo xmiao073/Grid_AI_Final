@@ -1,0 +1,4 @@
+condition,cases,successes,repair_calls,generator_input,generator_output_est,verifier_input,verifier_calls,repair_input,repair_output_est,total_input,total_output_est,neural_calls,evidence
+direct,162,123,0,42523,3779,0,0,0,0,42523,3779,162,Recomputed from archived artifacts; retokenized estimate for output
+self_feedback,162,147,50,42523,3779,54459,299,13232,1337,110214,5116,511,Recomputed from archived artifacts; retokenized estimate for output
+executor_feedback,162,153,39,42523,3779,0,0,10325,1065,52848,4844,201,Recomputed from archived artifacts; retokenized estimate for output

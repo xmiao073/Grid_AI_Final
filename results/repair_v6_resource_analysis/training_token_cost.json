@@ -1,0 +1,29 @@
+{
+  "checkpoint_sha256": "aaa1a63abf0da7fa18c972113f002f42b11d7538c77d179cef308e6d416ebbea",
+  "evidence": "Recomputed from archived artifacts",
+  "train_examples": 500,
+  "actual_epochs": 3,
+  "sample_presentations": 1500,
+  "padding_tokens": 0,
+  "truncated_records": 0,
+  "transformers": "4.57.6",
+  "policy": "No truncation. Per epoch includes EOS. Raw excludes special tokens.",
+  "input": {
+    "raw": 131029,
+    "per_epoch": 131529,
+    "cumulative": 394587,
+    "mean": 263.058,
+    "median": 264.0,
+    "p95": 270.0,
+    "maximum": 273
+  },
+  "target": {
+    "raw": 11129,
+    "per_epoch": 11629,
+    "cumulative": 34887,
+    "mean": 23.258,
+    "median": 23.0,
+    "p95": 36.049999999999955,
+    "maximum": 52
+  }
+}
