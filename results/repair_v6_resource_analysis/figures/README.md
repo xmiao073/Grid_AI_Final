@@ -1,2 +1,5 @@
-# Figures
-No measured token or latency comparison plot is available. Do not plot missing values as zeros.
+# Controlled results
+
+![Estimated selected output tokens](output.svg)
+
+Bar lengths use total_generated_tokens from inference_token_cost.csv.

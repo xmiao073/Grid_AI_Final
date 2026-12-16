@@ -14,7 +14,7 @@ The final run used 0.08189 GPU-hours. On 162 Generator cases Executor achieved 1
 
 ## Inference Token Cost
 
-[Controlled historical counts](inference_token_cost.csv) uses one checkpoint across 162 paired cases per split. Controlled token counts await supplementary replay. [Report tables](report_ready_tables.md) discuss paired effects.
+[Controlled replay](inference_token_cost.csv) uses one checkpoint across 162 paired cases per split. The replay reproduced the archived record digest exactly. Selected output text was 26.3–33.7% shorter with feedback by retokenized length. [Report tables](report_ready_tables.md) discuss paired effects.
 
 ## Computational Cost
 

@@ -24,7 +24,20 @@ Retokenizing the archived training fields with the checkpoint tokenizer yielded 
 
 ## A. Controlled same-checkpoint ablation
 
-The historical CPU replay took 531.40 s including model loading and cached diagnoses across all six groups. The supplementary CPU replay is in progress.
+The historical CPU replay took 531.40 s including model loading and cached diagnoses across all six groups. The supplementary FP32 CPU replay reproduced the exact historical record digest. Each row includes all 162 cases. Skipped calls contribute zero tokens.
+
+| Split | Condition | Success | Repair calls | Input | Estimated output | Reduction vs. control (paired 95% CI) |
+|---|---|---:|---:|---:|---:|---:|
+| ID | No feedback | 132 | 162 | 42,523 | 3,874 | Reference |
+| ID | Self | 139 | 156 | 40,912 | 2,626 | 32.2% (27.4–36.7) |
+| ID | Executor | 148 | 160 | 41,978 | 2,568 | 33.7% (29.3–37.9) |
+| OOD | No feedback | 132 | 162 | 42,523 | 3,874 | Reference |
+| OOD | Self | 146 | 161 | 42,251 | 2,855 | 26.3% (21.5–30.8) |
+| OOD | Executor | 152 | 162 | 42,514 | 2,799 | 27.7% (23.0–32.1) |
+
+The same V6 model replanned from step zero in the control. Executor retained 3.01 actions per ID attempt and 4.36 per OOD attempt. Parsed suffixes averaged 2.36 and 2.71 actions, respectively, compared with 4.35 for full replanning. Both feedback methods produced longer outputs on OOD than ID. Retention avoids rewriting earlier actions, but the model still encodes a full grid prompt. The reduction concerns retokenized selected text, with paired bootstrap intervals over cases. Beam width four adds search work that selected text length cannot capture.
+
+Self used cached diagnoses. Reconstructing live verification adds 50,890 ID and 52,958 OOD encoder tokens, exceeding the respective savings of 1,248 and 1,019 selected output tokens by count. Encoder and decoder tokens have different computational costs. These counts alone cannot determine whether verification offsets the latency savings.
 
 ## B. Generator-produced cases
 

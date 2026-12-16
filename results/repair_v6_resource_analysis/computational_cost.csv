@@ -6,3 +6,4 @@ live_archive,generation,all,162,,,170.74,CUDA,all archived branches excluding mo
 end_to_end,generation,direct,162,123,0,,,per-condition latency unavailable,Historical outcome record
 end_to_end,generation,self_feedback,162,147,52,,,per-condition latency unavailable,Historical outcome record
 end_to_end,generation,executor_feedback,162,153,39,,,per-condition latency unavailable,Historical outcome record
+controlled_replay,both,all,972,849,963,1627.8636240027845,cpu,FP32 batch 16 including load and postprocessing with cached Self,Newly measured result

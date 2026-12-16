@@ -1,7 +1,7 @@
-experiment,split,condition,cases,successes,repair_attempts,total_input_tokens,total_generated_tokens,mean_input_tokens,mean_generated_tokens,median_input_tokens,p95_input_tokens,median_generated_tokens,p95_generated_tokens,model_calls,mean_retained_prefix,mean_regenerated_suffix,token_evidence
-controlled,ID,no_feedback,162,132,162,,,,,,,,,,,,Unavailable
-controlled,ID,self_feedback,162,139,156,,,,,,,,,,,,Unavailable
-controlled,ID,executor_feedback,162,148,160,,,,,,,,,,,,Unavailable
-controlled,OOD,no_feedback,162,132,162,,,,,,,,,,,,Unavailable
-controlled,OOD,self_feedback,162,146,161,,,,,,,,,,,,Unavailable
-controlled,OOD,executor_feedback,162,152,162,,,,,,,,,,,,Unavailable
+experiment,split,condition,cases,successes,repair_attempts,logical_model_calls,mean_retained_prefix,mean_parsed_suffix,parse_failures,token_evidence,total_input_tokens,mean_input_tokens,median_input_tokens,p95_input_tokens,total_generated_tokens,mean_generated_tokens,median_generated_tokens,p95_generated_tokens,reduction_pct,ci_low,ci_high
+controlled,ID,no_feedback,162,132,162,162,0.0,4.345679012345679,0,Supplementary CPU replay; selected output retokenized estimate,42523,262.48765432098764,264.0,270.0,3874,23.91358024691358,23.0,38.0,0.0,0.0,0.0
+controlled,ID,self_feedback,162,139,156,156,2.8461538461538463,2.448717948717949,4,Supplementary CPU replay; selected output retokenized estimate,40912,252.54320987654322,263.0,269.95,2626,16.209876543209877,14.0,30.0,32.21476510067114,27.42586597569187,36.7362346435665
+controlled,ID,executor_feedback,162,148,160,160,3.00625,2.35625,2,Supplementary CPU replay; selected output retokenized estimate,41978,259.12345679012344,263.0,270.0,2568,15.851851851851851,14.0,29.94999999999999,33.711925658234385,29.262456242626897,37.87265680782873
+controlled,OOD,no_feedback,162,132,162,162,0.0,4.345679012345679,0,Supplementary CPU replay; selected output retokenized estimate,42523,262.48765432098764,264.0,270.0,3874,23.91358024691358,23.0,38.0,0.0,0.0,0.0
+controlled,OOD,self_feedback,162,146,161,161,4.099378881987578,2.6832298136645965,3,Supplementary CPU replay; selected output retokenized estimate,42251,260.80864197530866,264.0,269.95,2855,17.623456790123456,18.0,27.94999999999999,26.303562209602482,21.49402197632259,30.799488859764082
+controlled,OOD,executor_feedback,162,152,162,162,4.364197530864198,2.7098765432098766,0,Supplementary CPU replay; selected output retokenized estimate,42514,262.4320987654321,264.0,270.0,2799,17.27777777777778,18.0,26.0,27.74909654104285,23.024347774843765,32.14020133760204
