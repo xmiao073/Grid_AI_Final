@@ -1,0 +1,7 @@
+experiment,split,condition,cases,successes,repair_attempts,total_input_tokens,total_generated_tokens,mean_input_tokens,mean_generated_tokens,median_input_tokens,p95_input_tokens,median_generated_tokens,p95_generated_tokens,model_calls,mean_retained_prefix,mean_regenerated_suffix,token_evidence
+controlled,ID,no_feedback,162,132,162,,,,,,,,,,,,Unavailable
+controlled,ID,self_feedback,162,139,156,,,,,,,,,,,,Unavailable
+controlled,ID,executor_feedback,162,148,160,,,,,,,,,,,,Unavailable
+controlled,OOD,no_feedback,162,132,162,,,,,,,,,,,,Unavailable
+controlled,OOD,self_feedback,162,146,161,,,,,,,,,,,,Unavailable
+controlled,OOD,executor_feedback,162,152,162,,,,,,,,,,,,Unavailable

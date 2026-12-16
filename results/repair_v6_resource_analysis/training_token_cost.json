@@ -1,0 +1,22 @@
+{
+  "checkpoint_sha256": "aaa1a63abf0da7fa18c972113f002f42b11d7538c77d179cef308e6d416ebbea",
+  "train_examples": 500,
+  "actual_epochs": 3,
+  "sample_presentations": 1500,
+  "max_input_tokens": 273,
+  "max_target_tokens": 52,
+  "maxima_evidence": "Historical measured record",
+  "total_input_tokens": null,
+  "total_target_tokens": null,
+  "mean_input_tokens": null,
+  "mean_target_tokens": null,
+  "median_input_tokens": null,
+  "median_target_tokens": null,
+  "p95_input_tokens": null,
+  "p95_target_tokens": null,
+  "padding_tokens": null,
+  "cumulative_input_tokens": null,
+  "cumulative_target_tokens": null,
+  "truncation_policy": "truncation=False; over-limit rows rejected by encode_rows",
+  "status": "Unavailable pending tokenizer replay"
+}
