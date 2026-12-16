@@ -9,7 +9,7 @@
   "batch_size_per_device": 1,
   "gradient_accumulation": 4,
   "precision": "bf16",
-  "learning_rate": 0.00005,
+  "learning_rate": 5e-05,
   "optimizer": "adafactor",
   "gradient_checkpointing": true,
   "train_seconds": 294.80950707755983,
@@ -21,14 +21,20 @@
     "value": "NVIDIA RTX A6000",
     "evidence": "historical runbook"
   },
-  "gpu_count": null,
-  "conditional_single_gpu_hours": 0.08189152974376662,
-  "conditional_single_gpu_effective_batch": 4,
+  "gpu_count": 1,
   "peak_gpu_memory": null,
   "average_gpu_utilization": null,
   "job_allocation_seconds": null,
   "start_time": null,
   "end_time": null,
   "development_total_gpu_hours": null,
-  "cpu_preprocessing_seconds": null
+  "cpu_preprocessing_seconds": null,
+  "num_processes": 1,
+  "gpu_count_source": "Historical measured record: checkpoint-final/training_args.bin (_n_gpu and num_processes)",
+  "gpu_hours": 0.08189152974376662,
+  "effective_batch": 4,
+  "seed": 42,
+  "queue_seconds": null,
+  "trainer_estimated_flos_evidence": "Theoretical estimate from Trainer",
+  "date": "2026-12-01"
 }

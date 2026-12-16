@@ -1,17 +1,39 @@
-# Report-ready historical results (partial audit)
+# GPU Resource Analysis
 
-Resume Repair V6 was initialized from the frozen Generator v9 and fine-tuned on 500 training examples for three epochs (375 optimizer steps), with BF16 precision, Adafactor, learning rate 5e-5, per-device batch size 1 and gradient accumulation 4. The archived training report records 294.81 s of training wall time and 5.092 samples/s. The historical runbook identifies an RTX A6000; GPU count was not directly recovered, so the conditional single-GPU cost is 0.08189 GPU-hours. Peak memory and utilization are unavailable. The 1,000-example Repair budget includes the separately trained no-feedback baseline.
+The December 1 run initialized FLAN-T5-base from Generator v9 and fine-tuned Resume Repair V6 on 500 examples for three epochs. The training script used 49 validation examples. The protocol budgets of 1,000 training and 50 validation examples do not describe the rows processed by this run. The runbook identifies an RTX A6000 server. Saved Trainer arguments confirm one GPU and one process. Training took 294.81 s (0.08189 GPU-hours), including the overhead of the training call. Trainer internally reported 294.56 s, 5.092 examples/s and 1.273 updates/s. These durations overlap.
 
-| Controlled method | ID success | OOD success | ID attempts | OOD attempts |
-|---|---:|---:|---:|---:|
-| No-feedback | 132/162 | 132/162 | 162 | 162 |
-| Self-feedback | 139/162 | 146/162 | 156 | 161 |
-| Executor-feedback | 148/162 | 152/162 | 160 | 162 |
+| Historical training parameter | Value |
+|---|---:|
+| Per-device batch / accumulation / effective batch | 1 / 4 / 4 |
+| Updates / epochs / seed | 375 / 3 / 42 |
+| Optimizer / learning rate | Adafactor / 0.00005 |
+| Precision / gradient checkpointing | BF16 / enabled |
 
-| Generator-output method | Success | Repair attempts | Invocation rate |
-|---|---:|---:|---:|
-| Direct | 123/162 | 0 | 0% |
-| Self-feedback | 147/162 | 52 | 32.10% |
-| Executor-feedback | 153/162 | 39 | 24.07% |
+The measurement excludes queue time, CPU preparation, separate evaluation and other development runs. Peak GPU memory, average utilization, allocation duration and total development cost were unavailable.
 
-Executor-feedback achieves higher success with 25% fewer repair attempts than Self-feedback in the archived generator-output evaluation. This is evidence of reduced repair invocation frequency, not measured token or latency savings. The controlled CPU replay took 531.40 s across all 972 condition-case evaluations, including model loading and cached feedback. The original live generation archive took 170.74 s across all archived branches excluding model loading. Neither aggregate identifies condition-specific runtime. Exact token totals and live component latency remain unavailable; prefix preservation avoids regenerating retained actions but does not establish reuse of neural computation.
+# Token Cost and Computational Cost Analysis
+
+## Training
+
+| Stream | Raw text | With EOS per epoch | Mean | Median | P95 | Three epochs |
+|---|---:|---:|---:|---:|---:|---:|
+| Source | 131,029 | 131,529 | 263.06 | 264 | 270 | 394,587 |
+| Target | 11,129 | 11,629 | 23.26 | 23 | 36.05 | 34,887 |
+
+Retokenizing the archived training fields with the checkpoint tokenizer yielded 429,474 non-padding tokens over three epochs. The collator added no padding at microbatch size one. No sequence was truncated.
+
+## A. Controlled same-checkpoint ablation
+
+The historical CPU replay took 531.40 s including model loading and cached diagnoses across all six groups. The supplementary CPU replay is in progress.
+
+## B. Generator-produced cases
+
+| Method | Success | Routed to repair | Repair calls | Neural calls | Input tokens | Estimated output tokens |
+|---|---:|---:|---:|---:|---:|---:|
+| Direct | 123/162 (75.93%) | 0 | 0 | 162 | 42,523 | 3,779 |
+| Self | 147/162 (90.74%) | 52 (32.10%) | 50 | 511 | 110,214 | 5,116 |
+| Executor | 153/162 (94.44%) | 39 (24.07%) | 39 | 201 | 52,848 | 4,844 |
+
+Each method includes the same 162 Generator requests. Self routed 52 cases to repair, two of which reached the goal with the retained prefix alone. TextVerifier V9 processed 31,418 movement tokens and 23,041 coordinate tokens across 162 movement calls and 137 batches of cache misses. Its scores contribute no generated text. Self added 13,232 repair input tokens and approximately 1,337 output tokens. Executor added 10,325 and 1,065, respectively. All output counts are retokenized estimates from archived selected text, excluding special tokens.
+
+Relative to Direct, Self gained 14.81 percentage points and Executor gained 18.52. Executor achieved six more successes than Self while using 310 fewer neural calls. Executing the 162 candidate plans on CPU took 0.524 ± 0.021 ms per complete pass (30 supplementary repetitions, mean ± sample SD), excluding model inference and scoring of repaired plans. The historical CUDA pipeline took 170.74 s including an additional V4 branch and excluding model loading. This shared timer cannot establish method-specific latency, memory use or runtime per success. Executor offered the strongest observed trade-off in success and neural workload. A latency advantage remains unverified.

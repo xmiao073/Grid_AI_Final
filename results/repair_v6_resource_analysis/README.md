@@ -1,25 +1,33 @@
-# Repair V6 resource analysis — partial evidence recovery
+# Resume Repair V6 resource analysis
 
 ## Executive Summary
-Historical training report recovered: 294.809507 s, 500 training examples, 49 model validation examples, 3 epochs, 375 optimizer steps. The 1,000-example budget includes the independent baseline. No new GPU measurement was performed: remote SSH access was unavailable in the analysis environment.
+
+The final run used 0.08189 GPU-hours. On 162 Generator cases Executor achieved 153 successes with 39 neural repair calls. Self achieved 147 with 50 repair calls plus 299 verifier calls. These comparisons describe model workload. Whole-method latency and GPU memory remain unavailable.
 
 ## GPU Resource Analysis
-See training_resources.json. A6000 is documented by the historical runbook. GPU count is inferred, not directly confirmed; single-GPU conditional cost is 0.08189153 GPU-hours. Job allocation, utilization and peak memory remain unavailable.
+
+[Historical resources](training_resources.json) combine a server runbook, CUDA training report, Trainer log and saved arguments. One GPU × 294.8095 seconds gives the final training cost. The course ceiling, smoke test and other runs are excluded.
 
 ## Training Token Cost
-See training_token_cost.json. Archived maxima are 273 input and 52 target tokens. These are not total token counts. The training code rejects over-limit examples rather than truncating. Exact totals require local tokenization.
+
+[Recomputed training counts](training_token_cost.json) cover 500 rows over three epochs, or 394,587 source and 34,887 label tokens including EOS. The independent model is excluded.
 
 ## Inference Token Cost
-See inference_token_cost.csv. All six controlled groups are represented; attempts are recorded, not physical batched generate calls. Token metrics are unavailable. Self diagnoses were cached in the controlled experiment.
+
+[Controlled historical counts](inference_token_cost.csv) uses one checkpoint across 162 paired cases per split. Controlled token counts await supplementary replay. [Report tables](report_ready_tables.md) discuss paired effects.
 
 ## Computational Cost
-See computational_cost.csv. CPU controlled replay and historical live pipeline timings are different scopes; no per-condition latency is available. Live archive timings include the historical V4 comparison, not just the three selected branches.
+
+[Historical timings](computational_cost.csv) cover shared experiments. [Pipeline counts](pipeline.csv) reconstruct neural calls and tokens from the Generator archive. [Component data](components.csv) separate reconstructed verifier inputs from newly measured CPU execution times. ID and OOD verifier counts describe a live alternative to cached feedback and are excluded from the cached replay.
 
 ## Performance–Cost Trade-off
-Executor feedback improves success and reduces repair attempts relative to Self feedback on Generator output (39 vs 52), but actual token and latency savings are not established. Five Self regressions vs zero Executor regressions were observed.
+
+Relative to Direct, Self gained 24 net successes for 349 extra neural calls and Executor gained 30 for 39 extra calls. That amounts to 14.54 and 1.30 additional calls per net gain. Calls differ in batch size, architecture and decoding work. These ratios cannot establish seconds per success.
 
 ## Limitations
-No CUDA access, no direct weight-byte rehash, no scheduler logs, no protected records copied, no new inference. No claim of lower measured computational cost.
+
+This is a post-hoc exposed-test comparison. The original controlled record file was unavailable. Historical mixed timings cannot support a latency reduction or a ranking by GPU-hours. New measurements used CPU only. Blank cells and JSON null indicate unavailable values unless a field is inapplicable.
 
 ## Reproduction Instructions
-See measurement_protocol.md and provenance.md. Do not retrain. Use authorized local archives and materialized checkpoint only. This is a partial audit, not a completed benchmark.
+
+See [measurement protocol](measurement_protocol.md), [evidence inventory](provenance.md) and [aggregation code](../../scripts/resource_analysis/). Only aggregate data may be published from the private replay.
